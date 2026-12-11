@@ -2,6 +2,15 @@
 
 A production-ready, full-stack AI application with a modern Next.js frontend and FastAPI backend. Manas AI combines chat, memory management, reminders, and analytics into a cohesive platform.
 
+## Built With
+
+[![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+
 ## ✨ Features
 
 - **🤖 AI Chat** - Conversational interface powered by Gemini
@@ -41,14 +50,15 @@ manas-ai/
 
 ### Prerequisites
 
-- Node.js 18+ and npm/yarn
+- Node.js 18+ and npm
 - Python 3.9+
 - Virtual environment (`venv` or `conda`)
 
 ### Installation
 
-1. **Clone and navigate to project:**
+1. **Clone the repository:**
    ```bash
+   git clone https://github.com/thepuneeth-s/manas-ai.git
    cd manas-ai
    ```
 
@@ -118,7 +128,7 @@ cd frontend
 npm run dev
 ```
 
-Frontend will be available at: `http://localhost:3000`
+Frontend will be available at: `http://localhost:3010`
 
 ### Option 3: Docker
 
@@ -135,7 +145,6 @@ npm run dev      # Start development server
 npm run build    # Production build
 npm run start    # Start production server
 npm run lint     # Run ESLint
-npm run format   # Format code with Prettier
 ```
 
 ### Backend
@@ -160,7 +169,7 @@ alembic upgrade head
 - **Framework:** Next.js 14 with App Router
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS
-- **UI Components:** Custom + shadcn/ui ready
+- **UI Components:** Custom React components and Radix UI primitives
 - **State Management:** Zustand
 - **HTTP Client:** Axios/Fetch API
 - **Icons:** Lucide React
@@ -170,8 +179,8 @@ alembic upgrade head
 - **Server:** Uvicorn
 - **Database:** Supabase (PostgreSQL)
 - **Vector DB:** ChromaDB
-- **AI/ML:** 
-  - Gemini API for chat
+- **AI:**
+   - Gemini API and Ollama for chat
   - LangChain for orchestration
   - Mem0 for memory management
 - **Authentication:** JWT with python-jose
@@ -183,19 +192,13 @@ alembic upgrade head
 ### Authentication
 - `POST /api/auth/register` - Register new user
 - `POST /api/auth/login` - Login user
-- `POST /api/auth/logout` - Logout user
-- `POST /api/auth/refresh` - Refresh token
 
 ### Chat
-- `POST /api/chat/message` - Send message
-- `GET /api/chat/history` - Get chat history
-- `GET /api/chat/{message_id}` - Get specific message
+- `POST /api/chat/` - Send a chat message
 
 ### Memory
-- `POST /api/memory/save` - Save memory
-- `GET /api/memory/search` - Search memories
-- `GET /api/memory/list` - List all memories
-- `DELETE /api/memory/{memory_id}` - Delete memory
+- `GET /api/memory/` - List memories
+- `POST /api/memory/` - Save or sync memories
 
 ### Reminders
 - `GET /api/reminders/` - List logged-in user's synced reminders
@@ -203,8 +206,7 @@ alembic upgrade head
 - `POST /api/reminders/sync` - Sync full reminder snapshot (alias endpoint)
 
 ### Analytics
-- `GET /api/analytics/stats` - Get user statistics
-- `GET /api/analytics/activity` - Get activity logs
+- `GET /api/analytics/` - Get analytics for the current user
 
 ### Connectors
 - `GET /api/connectors/google/oauth/start` - Start per-user Google OAuth flow
@@ -242,7 +244,7 @@ CONNECTOR_DEVICE_TOKENS_TABLE=connector_device_push_tokens
 CONNECTOR_RUNTIME_STATE_TABLE=connector_runtime_state
 GOOGLE_CALENDAR_ID=primary
 GOOGLE_CALENDAR_TIMEZONE=Asia/Kolkata
-CORS_ORIGINS=["http://localhost:3000"]
+CORS_ORIGINS=["http://localhost:3010"]
 ```
 
 Important:
@@ -378,8 +380,8 @@ cd frontend && rm -rf node_modules && npm install
 # Change port for backend
 uvicorn app.main:app --port 8001
 
-# Change port for frontend (in .env.local)
-PORT=3001 npm run dev
+# Run the frontend on a different port
+npx next dev -p 3001
 ```
 
 ## 📖 Documentation
@@ -395,10 +397,6 @@ PORT=3001 npm run dev
 2. Commit changes: `git commit -m 'Add amazing feature'`
 3. Push to branch: `git push origin feature/amazing-feature`
 4. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License.
 
 ## 🙋 Support
 
