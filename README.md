@@ -1,6 +1,6 @@
 # Manas AI - Premium AI Memory Assistant
 
-A production-ready, full-stack AI application with a modern Next.js frontend and FastAPI backend. Manas AI combines chat, memory management, reminders, and analytics into a cohesive platform.
+A full-stack AI assistant with a Next.js frontend and FastAPI backend for chat, memory management, reminders, and analytics.
 
 ## Built With
 
@@ -11,10 +11,15 @@ A production-ready, full-stack AI application with a modern Next.js frontend and
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
+**Memory adapters (scaffolded):**
+[![ChromaDB scaffolded](https://img.shields.io/badge/ChromaDB-scaffolded-5A67D8)](https://www.trychroma.com/)
+[![Mem0 scaffolded](https://img.shields.io/badge/Mem0-scaffolded-303030)](https://mem0.ai/)
+[![LangChain scaffolded](https://img.shields.io/badge/LangChain-scaffolded-1C3C3C)](https://www.langchain.com/)
+
 ## ✨ Features
 
 - **🤖 AI Chat** - Conversational interface powered by Gemini
-- **🧠 Memory Management** - Store and retrieve conversation memories using vector embeddings
+- **🧠 Memory Management** - Save and filter tagged memories. ChromaDB, Mem0, and LangChain vector-search integrations are scaffolded, not yet connected.
 - **⏰ Reminders** - Schedule and manage reminders with intelligent scheduling
 - **📊 Analytics** - Track memory usage and interaction patterns
 - **🎨 Modern UI** - Beautiful, responsive interface built with Next.js and Tailwind CSS
@@ -178,11 +183,8 @@ alembic upgrade head
 - **Framework:** FastAPI with Python 3.9+
 - **Server:** Uvicorn
 - **Database:** Supabase (PostgreSQL)
-- **Vector DB:** ChromaDB
-- **AI:**
-   - Gemini API and Ollama for chat
-  - LangChain for orchestration
-  - Mem0 for memory management
+- **AI:** Gemini API and Ollama for chat
+- **Memory/vector integrations (scaffolded):** ChromaDB, Mem0, and LangChain
 - **Authentication:** JWT with python-jose
 - **Validation:** Pydantic v2 with pydantic-settings
 - **Task Scheduling:** APScheduler
@@ -334,9 +336,9 @@ NEXT_PUBLIC_FIREBASE_VAPID_KEY=your_firebase_web_push_vapid_key
 
 ### Backend Services
 - **GeminiService** - Handles Gemini AI API calls
-- **LangChainService** - Orchestrates AI workflows
-- **ChromaService** - Vector database operations
-- **Mem0Service** - Manages long-term memory
+- **LangChainService** - Scaffolded memory-chain adapter
+- **ChromaService** - Scaffolded vector-search adapter; search is not connected
+- **Mem0Service** - Scaffolded memory adapter; persistence is not connected
 - **SchedulerService** - Handles reminder scheduling
 - **GmailService** - Sends Gmail test/delivery messages via OAuth refresh token
 - **GoogleCalendarService** - Creates Calendar events via OAuth refresh token
