@@ -35,7 +35,7 @@ The chat prompt identifies the assistant as developed by **Prithish Groups**. Th
 - Cryptography utilities for stored connector secrets
 - Twilio dependency for message/SMS-related integration paths
 
-The dependency list also includes ChromaDB, Mem0, and LangChain. Their presence as installed dependencies should not be read as proof that the current memory API is backed by a durable vector database or Mem0; the routes described below currently use in-process storage.
+The memory API persists authenticated records in ChromaDB and uses LangChain for per-user semantic retrieval. When `MEM0_API_KEY` is configured, changed records are also mirrored to Mem0 Cloud and Mem0 results can supplement search. Embeddings for the local Chroma index are generated locally.
 
 ## Main Features
 
@@ -58,11 +58,11 @@ Provider access is configuration-dependent. Manas AI uses a Gemini key configure
 ### Memory Vault
 
 - Build client-side memory records from saved conversations, projects, reminders, profile data, and AI runtime preferences.
-- Search memory titles, summaries, sources, and tags, and filter by chat, preference, task, or profile.
+- Search memory semantically through the authenticated backend and filter by chat, preference, task, or profile; local keyword matches remain available immediately.
 - Show confidence, source, recency, pinned state, memory timeline, and local/cloud/hybrid labels.
 - Synchronize a snapshot with the authenticated backend memory route when the user is signed in and not in incognito mode.
 
-The labels and dashboard views describe the product experience; they do not imply that every memory is encrypted or stored durably in a cloud database. Current backend memory records live in process memory and are lost when that backend process restarts.
+The labels and dashboard views describe the product experience; they do not imply that every memory is encrypted or stored in a cloud database. Authenticated backend memory records persist locally in ChromaDB; reminders and short-lived conversation context remain in process memory.
 
 ### Reminders
 
@@ -290,10 +290,10 @@ The configured lint script is `next lint`; confirm it is supported by the instal
 
 - **Auth endpoints:** Backend login/register routes return scaffold messages. Real frontend authentication uses Supabase Auth.
 - **Analytics API:** Returns hard-coded zero totals; dashboard analytics should not be treated as persisted server analytics.
-- **Backend memory/reminders:** Route state is in-process, not durable database persistence. A restart or multiple workers can result in lost or inconsistent server-side snapshots.
+- **Backend memory:** Memory records persist in the local ChromaDB index under `backend/data/chroma` by default; configure `CHROMA_PERSIST_DIRECTORY` to select another persistent path. Reminders remain in-process and are not durable across restarts.
 - **Conversation context:** Backend conversation turns are held in a bounded in-memory cache; saved conversation history is primarily browser-side.
-- **Vector memory:** Although ChromaDB/Mem0 dependencies are present and product language references memory, the current memory route implementation does not persist records to those systems.
+- **Vector memory:** The memory API upserts records into ChromaDB and performs per-user semantic retrieval through LangChain. Mem0 Cloud mirroring/search is optional and requires `MEM0_API_KEY`; without it, storage and retrieval remain local.
 - **Privacy:** Browser localStorage is not encrypted storage. The UI's local-vault wording should not be interpreted as a cryptographic guarantee.
 - **Connectors:** Google, Firebase, and SMS behavior requires valid provider setup, consent/scopes, and database configuration.
 - **Availability:** LLM response availability, model access, quotas, browser speech APIs, and push support depend on the selected provider and runtime environment.
-- **Production readiness:** Before production use, replace scaffold/ephemeral data paths with durable storage as required, configure production secrets and origins, verify OAuth/push setup, and run build, lint, integration, and security checks.
+- **Production readiness:** Persist `CHROMA_PERSIST_DIRECTORY` on durable storage in container deployments, configure production secrets and origins, verify OAuth/push setup, and run build, lint, integration, and security checks.

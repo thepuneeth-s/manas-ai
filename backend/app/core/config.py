@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -17,6 +18,9 @@ class Settings(BaseSettings):
     supabase_key: str = ''
     allow_guest_chat: bool = False
     mem0_api_key: str = ''
+    chroma_persist_directory: str = str(Path(__file__).resolve().parents[2] / 'data' / 'chroma')
+    chroma_collection_name: str = 'manas_memories'
+    chroma_max_distance: float = 0.75
     secret_key: str = 'change-me'
     firebase_credentials: str = ''
     google_oauth_client_id: str = ''

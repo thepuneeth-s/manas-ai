@@ -588,6 +588,43 @@ export function useMemory() {
       .filter((item: MemoryRecord | null): item is MemoryRecord => Boolean(item));
   }, []);
 
+  const searchCloudMemories = useCallback(async (query: string, kind?: MemoryKind): Promise<MemoryRecord[]> => {
+    const normalizedQuery = query.trim().slice(0, 200);
+    if (!normalizedQuery) {
+      return [];
+    }
+
+    const session = supabase ? await supabase.auth.getSession() : null;
+    const accessToken = session?.data.session?.access_token;
+    if (!accessToken) {
+      return [];
+    }
+
+    const params = new URLSearchParams({ query: normalizedQuery, limit: '20' });
+    if (kind) {
+      params.set('kind', kind);
+    }
+
+    const response = await fetch(`/api/memory?${params.toString()}`, {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${accessToken}` },
+      cache: 'no-store',
+    });
+
+    if (response.status === 401 || response.status === 403) {
+      return [];
+    }
+    if (!response.ok) {
+      throw new Error('Unable to search saved memories.');
+    }
+
+    const payload = await response.json().catch(() => ({} as { memories?: MemoryApiItem[] }));
+    const list = Array.isArray(payload?.memories) ? payload.memories : [];
+    return list
+      .map((item: MemoryApiItem) => mapApiMemoryItem(item))
+      .filter((item: MemoryRecord | null): item is MemoryRecord => Boolean(item));
+  }, []);
+
   const syncMemoriesToCloud = useCallback(async (localRecords: MemoryRecord[]) => {
     const payload = toMemoryApiPayload(localRecords);
     const fingerprint = payload.items.map((item) => `${item.id}:${item.updated_at}:${item.summary.length}`).join('|');
@@ -772,6 +809,7 @@ export function useMemory() {
     insightsThisWeek,
     isLoading,
     error,
+    searchCloudMemories,
     refresh,
   };
 }

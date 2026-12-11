@@ -63,6 +63,7 @@ coverage/
 *.db
 *.sqlite
 *.sqlite3
+backend/data/chroma/
 
 # Environment files
 .env

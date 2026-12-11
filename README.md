@@ -11,15 +11,15 @@ A full-stack AI assistant with a Next.js frontend and FastAPI backend for chat, 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-**Memory adapters (scaffolded):**
-[![ChromaDB scaffolded](https://img.shields.io/badge/ChromaDB-scaffolded-5A67D8)](https://www.trychroma.com/)
-[![Mem0 scaffolded](https://img.shields.io/badge/Mem0-scaffolded-303030)](https://mem0.ai/)
-[![LangChain scaffolded](https://img.shields.io/badge/LangChain-scaffolded-1C3C3C)](https://www.langchain.com/)
+**Vector memory search:**
+[![ChromaDB](https://img.shields.io/badge/ChromaDB-5A67D8)](https://www.trychroma.com/)
+[![LangChain](https://img.shields.io/badge/LangChain-1C3C3C)](https://www.langchain.com/)
+[![Mem0](https://img.shields.io/badge/Mem0-optional-303030)](https://mem0.ai/)
 
 ## ✨ Features
 
 - **🤖 AI Chat** - Conversational interface powered by Gemini
-- **🧠 Memory Management** - Save and filter tagged memories. ChromaDB, Mem0, and LangChain vector-search integrations are scaffolded, not yet connected.
+- **🧠 Memory Management** - Vector memory search with ChromaDB and LangChain. Optional Mem0 Cloud sync and search are available with `MEM0_API_KEY`.
 - **⏰ Reminders** - Schedule and manage reminders with intelligent scheduling
 - **📊 Analytics** - Track memory usage and interaction patterns
 - **🎨 Modern UI** - Beautiful, responsive interface built with Next.js and Tailwind CSS
@@ -184,7 +184,9 @@ alembic upgrade head
 - **Server:** Uvicorn
 - **Database:** Supabase (PostgreSQL)
 - **AI:** Gemini API and Ollama for chat
-- **Memory/vector integrations (scaffolded):** ChromaDB, Mem0, and LangChain
+- **Vector index:** Persistent ChromaDB collection with local embeddings
+- **Semantic retrieval:** LangChain retriever with per-user filtering
+- **Optional cloud memory:** Mem0 Cloud sync and search (`MEM0_API_KEY`)
 - **Authentication:** JWT with python-jose
 - **Validation:** Pydantic v2 with pydantic-settings
 - **Task Scheduling:** APScheduler
@@ -199,8 +201,8 @@ alembic upgrade head
 - `POST /api/chat/` - Send a chat message
 
 ### Memory
-- `GET /api/memory/` - List memories
-- `POST /api/memory/` - Save or sync memories
+- `GET /api/memory/?query=...&kind=preference&limit=5` - List memories or semantically search the authenticated user's Chroma index
+- `POST /api/memory/` - Save or sync memories to persistent Chroma storage
 
 ### Reminders
 - `GET /api/reminders/` - List logged-in user's synced reminders
@@ -233,7 +235,10 @@ Google Cloud OAuth setup notes:
 GEMINI_API_KEY=your_api_key
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_KEY=your_service_key
-MEM0_API_KEY=your_api_key
+# Optional: enables Mem0 Cloud memory sync and search
+MEM0_API_KEY=your_mem0_api_key
+CHROMA_PERSIST_DIRECTORY=./data/chroma
+CHROMA_MAX_DISTANCE=0.75
 SECRET_KEY=your_jwt_secret
 FIREBASE_CREDENTIALS=path_to_firebase_json
 GOOGLE_OAUTH_CLIENT_ID=your_google_oauth_client_id
@@ -248,6 +253,8 @@ GOOGLE_CALENDAR_ID=primary
 GOOGLE_CALENDAR_TIMEZONE=Asia/Kolkata
 CORS_ORIGINS=["http://localhost:3010"]
 ```
+
+Memory data is persisted locally in `backend/data/chroma` by default. Chroma downloads its embedding model on first use and then embeds and searches locally. Mem0 Cloud sync and search are optional and require `MEM0_API_KEY`; without it, vector search remains local.
 
 Important:
 - `SUPABASE_KEY` must be a `service_role` key for backend connector token storage.
@@ -336,9 +343,9 @@ NEXT_PUBLIC_FIREBASE_VAPID_KEY=your_firebase_web_push_vapid_key
 
 ### Backend Services
 - **GeminiService** - Handles Gemini AI API calls
-- **LangChainService** - Scaffolded memory-chain adapter
-- **ChromaService** - Scaffolded vector-search adapter; search is not connected
-- **Mem0Service** - Scaffolded memory adapter; persistence is not connected
+- **LangChainService** - Retrieves semantically relevant memories through the per-user Chroma index
+- **ChromaService** - Persists, updates, lists, and semantically searches local memory records
+- **Mem0Service** - Optionally mirrors and searches memories in Mem0 Cloud when configured
 - **SchedulerService** - Handles reminder scheduling
 - **GmailService** - Sends Gmail test/delivery messages via OAuth refresh token
 - **GoogleCalendarService** - Creates Calendar events via OAuth refresh token

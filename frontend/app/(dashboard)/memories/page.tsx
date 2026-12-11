@@ -13,10 +13,10 @@ import {
   Search,
   Sparkles,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ChatSidebar } from '@/components/layout/ChatSidebar';
 import { useIncognitoMode } from '@/hooks/useIncognitoMode';
-import { useMemory, type MemoryKind } from '@/hooks/useMemory';
+import { useMemory, type MemoryKind, type MemoryRecord } from '@/hooks/useMemory';
 import { useMemoryStore } from '@/store/memoryStore';
 
 type StorageKind = 'local' | 'cloud' | 'hybrid';
@@ -34,8 +34,47 @@ export default function MemoriesPage() {
     insightsThisWeek,
     isLoading,
     error,
+    searchCloudMemories,
     refresh,
   } = useMemory();
+  const [semanticMemories, setSemanticMemories] = useState<MemoryRecord[] | null>(null);
+  const [isSemanticSearchLoading, setIsSemanticSearchLoading] = useState(false);
+
+  useEffect(() => {
+    const query = searchTerm.trim();
+    if (!query || isIncognito) {
+      setSemanticMemories(null);
+      setIsSemanticSearchLoading(false);
+      return;
+    }
+
+    setSemanticMemories(null);
+    let cancelled = false;
+    const timeout = window.setTimeout(() => {
+      setIsSemanticSearchLoading(true);
+      void searchCloudMemories(query, activeFilter === 'all' ? undefined : activeFilter)
+        .then((results) => {
+          if (!cancelled) {
+            setSemanticMemories(results);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setSemanticMemories([]);
+          }
+        })
+        .finally(() => {
+          if (!cancelled) {
+            setIsSemanticSearchLoading(false);
+          }
+        });
+    }, 300);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeout);
+    };
+  }, [activeFilter, isIncognito, searchCloudMemories, searchTerm]);
 
   const filters: Array<{ key: 'all' | MemoryKind; label: string }> = [
     { key: 'all', label: 'All' },
@@ -46,7 +85,7 @@ export default function MemoriesPage() {
   ];
 
   const filteredMemories = useMemo(() => {
-    return memories.filter((memory) => {
+    const localMatches = memories.filter((memory) => {
       const matchesFilter = activeFilter === 'all' || memory.kind === activeFilter;
       const query = searchTerm.trim().toLowerCase();
       const matchesQuery =
@@ -58,7 +97,23 @@ export default function MemoriesPage() {
 
       return matchesFilter && matchesQuery;
     });
-  }, [activeFilter, memories, searchTerm]);
+
+    if (!searchTerm.trim() || semanticMemories === null) {
+      return localMatches;
+    }
+
+    const seen = new Set<string>();
+    return [...semanticMemories, ...localMatches].filter((memory) => {
+      if (activeFilter !== 'all' && memory.kind !== activeFilter) {
+        return false;
+      }
+      if (seen.has(memory.id)) {
+        return false;
+      }
+      seen.add(memory.id);
+      return true;
+    });
+  }, [activeFilter, memories, searchTerm, semanticMemories]);
 
   const storageLabelMap: Record<StorageKind, string> = {
     local: 'Local',
@@ -109,12 +164,15 @@ export default function MemoriesPage() {
                       <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                       <input
                         type="text"
-                        placeholder="Search memory title, summary, source..."
+                        placeholder="Search memories by meaning or keyword..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         className="w-full rounded-xl border border-white/10 bg-[#151a25] py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-cyan-300/35"
                       />
                     </div>
+                    {isSemanticSearchLoading ? (
+                      <span className="text-xs text-cyan-200/80" role="status">Searching memories...</span>
+                    ) : null}
                     <span className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-2 text-xs text-slate-300">
                       <Filter className="h-3.5 w-3.5" />
                       Filter
