@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Cloud, Eye, EyeOff, KeyRound, Languages, Laptop, Lightbulb, Save, Server, Zap } from 'lucide-react';
 import { useTheme } from 'next-themes';
@@ -120,10 +121,12 @@ function ProviderIcon({ provider, isDarkTheme, className = 'h-4 w-4' }: Provider
               : 'bg-[radial-gradient(circle_at_center,rgba(2,132,199,0.28),rgba(56,189,248,0.18),transparent_75%)] opacity-75',
           ].join(' ')}
         />
-        <img
+        <Image
           src={src}
           alt=""
           aria-hidden="true"
+          width={16}
+          height={16}
           className={[
             className,
             'relative rounded-md border object-contain',
@@ -136,7 +139,7 @@ function ProviderIcon({ provider, isDarkTheme, className = 'h-4 w-4' }: Provider
     );
   }
 
-  return <img src="/brand/ollama-icon.png" alt="" aria-hidden="true" className={`${className} object-contain`} />;
+  return <Image src="/brand/ollama-icon.png" alt="" aria-hidden="true" width={16} height={16} className={`${className} object-contain`} />;
 }
 
 export default function SettingsPage() {

@@ -2,6 +2,7 @@
 
 import { ArrowLeft, Loader2, Paperclip, SendHorizontal, X } from 'lucide-react';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { type ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
@@ -498,9 +499,12 @@ export default function ProjectConversationPage() {
                     {attachments.map((attachment) => (
                       <div key={attachment.id} className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1">
                         {attachment.previewUrl ? (
-                          <img
+                          <Image
                             src={attachment.previewUrl}
                             alt={attachment.name}
+                            width={32}
+                            height={32}
+                            unoptimized
                             className="h-8 w-8 rounded-md object-cover"
                           />
                         ) : (

@@ -2,7 +2,7 @@
 
 import { History, MessageCircle, Search, Sparkles } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatedChatTitle } from '@/components/chat/AnimatedChatTitle';
 import { ChatActionsMenu } from '@/components/chat/ChatActionsMenu';
 import { ChatSidebar } from '@/components/layout/ChatSidebar';
@@ -40,7 +40,7 @@ export default function RecentsPage() {
   const recentChatsSeedKey = useMemo(() => recentSeedKey(userId), [userId]);
   const conversationsStorageKey = useMemo(() => conversationStorageKey(userId), [userId]);
 
-  const buildChatHistoryItems = (): ChatHistoryItem[] => {
+  const buildChatHistoryItems = useCallback((): ChatHistoryItem[] => {
     const storedConversations = loadStoredConversations(userId);
     if (storedConversations.length > 0) {
       return storedConversations.map((conversation) => ({
@@ -55,7 +55,7 @@ export default function RecentsPage() {
       title,
       isStored: false,
     }));
-  };
+  }, [userId]);
 
   useEffect(() => {
     setOrigin(window.location.origin);
@@ -90,7 +90,7 @@ export default function RecentsPage() {
       window.removeEventListener('storage', onStorage);
       window.removeEventListener(MANAS_LOCAL_DATA_UPDATED_EVENT, onLocalDataUpdated as EventListener);
     };
-  }, [conversationsStorageKey, recentChatsSeedKey, recentChatsStorageKey, userId]);
+  }, [buildChatHistoryItems, conversationsStorageKey, recentChatsSeedKey, recentChatsStorageKey, userId]);
 
   useEffect(() => {
     if (chatHistory.length === 0) {

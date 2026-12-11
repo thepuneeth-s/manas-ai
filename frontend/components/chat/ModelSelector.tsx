@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import Image from 'next/image';
 import { Check, ChevronDown, Lightbulb, Sparkles, Zap } from 'lucide-react';
 import {
   DEFAULT_RUNTIME_SETTINGS,
@@ -125,7 +126,7 @@ export function ModelSelector() {
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const recalculateDropdownDirection = () => {
+  const recalculateDropdownDirection = useCallback(() => {
     if (!containerRef.current) {
       return;
     }
@@ -141,7 +142,7 @@ export function ModelSelector() {
     }
 
     setOpenUpwards(false);
-  };
+  }, [isBelow478, isBelow765]);
 
   useIsomorphicLayoutEffect(() => {
     const initialSettings = loadRuntimeSettings(loadPersistedUserId());
@@ -227,7 +228,7 @@ export function ModelSelector() {
       window.removeEventListener('resize', handleViewportChange);
       window.removeEventListener('scroll', handleViewportChange, true);
     };
-  }, [open, isBelow478, isBelow765]);
+  }, [open, isBelow478, isBelow765, recalculateDropdownDirection]);
 
   const { source, options, selectedModelId } = useMemo(() => {
     if (runtimeSettings.mode === 'offline') {
@@ -364,7 +365,7 @@ export function ModelSelector() {
       return <Sparkles className="h-3.5 w-3.5 text-cyan-200" />;
     }
 
-    return <img src="/brand/ollama-icon.png" alt="" aria-hidden="true" className="h-3.5 w-3.5 object-contain" />;
+    return <Image src="/brand/ollama-icon.png" alt="" aria-hidden="true" width={14} height={14} className="h-3.5 w-3.5 object-contain" />;
   };
 
   const renderModelIcon = (modelId: string, isActive: boolean) => {
@@ -376,7 +377,7 @@ export function ModelSelector() {
       return <GoogleLogoIcon className="h-4 w-4" />;
     }
 
-    return <img src="/brand/ollama-icon.png" alt="" aria-hidden="true" className="h-4 w-4 object-contain" />;
+    return <Image src="/brand/ollama-icon.png" alt="" aria-hidden="true" width={16} height={16} className="h-4 w-4 object-contain" />;
   };
 
   return (

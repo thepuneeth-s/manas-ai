@@ -1,7 +1,7 @@
 'use client';
 
 import { Check, MoreHorizontal, MoveRight, Pencil, Share2, Trash2 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils';
 
@@ -46,7 +46,7 @@ export function ChatActionsMenu({
   const menuHeight = 290;
   const viewportPadding = 12;
 
-  const updateMenuPosition = () => {
+  const updateMenuPosition = useCallback(() => {
     const button = buttonRef.current;
     if (!button) {
       return;
@@ -74,7 +74,7 @@ export function ChatActionsMenu({
     const nextTop = Math.max(viewportPadding, Math.min(preferredTop, maxTop));
 
     setMenuPosition({ left: nextLeft, top: nextTop });
-  };
+  }, [preferredSide]);
 
   useEffect(() => {
     setIsMounted(true);
@@ -112,7 +112,7 @@ export function ChatActionsMenu({
       window.removeEventListener('resize', handleViewportReposition);
       window.removeEventListener('scroll', handleViewportReposition, true);
     };
-  }, [open]);
+  }, [open, updateMenuPosition]);
 
   const selectedProjectTitle = useMemo(
     () => projectOptions.find((project) => project.id === selectedProjectId)?.title || '',

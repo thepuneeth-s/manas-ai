@@ -3,7 +3,7 @@
 import { ArrowRight, Loader2, Lock, Mail, Phone, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
 import { useUserStore } from '@/store/userStore';
@@ -79,9 +79,9 @@ export function AuthScreen({ mode }: AuthScreenProps) {
 
   const canVerifyOtp = otpCode.trim().length >= 4 && phone.trim().length > 0;
 
-  const routeAfterAuth = () => {
+  const routeAfterAuth = useCallback(() => {
     router.replace(sanitizedRedirectTarget);
-  };
+  }, [router, sanitizedRedirectTarget]);
 
   useEffect(() => {
     if (!supabase) {
@@ -120,7 +120,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
       mounted = false;
       subscription.unsubscribe();
     };
-  }, [redirectTarget, router, setUserId]);
+  }, [redirectTarget, routeAfterAuth, router, setUserId]);
 
   const resetMessages = () => {
     setError('');

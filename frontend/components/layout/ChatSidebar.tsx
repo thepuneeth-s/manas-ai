@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Archive, BellRing, Box, BrainCircuit, ChevronDown, LayoutGrid, LogIn, LogOut, MessageCircle, Plus, Search, Settings2, User, UserRound } from 'lucide-react';
 import { ChatActionsMenu } from '@/components/chat/ChatActionsMenu';
 import { AnimatedChatTitle } from '@/components/chat/AnimatedChatTitle';
@@ -166,7 +167,7 @@ export function ChatSidebar({ activeSection, mobileToggleOffset = 'default', onN
 
   const collapsed = isDesktop ? desktopCollapsed : !mobileOpen;
 
-  const buildChatHistoryItems = (): ChatHistoryItem[] => {
+  const buildChatHistoryItems = useCallback((): ChatHistoryItem[] => {
     const storedConversations = loadStoredConversations(userId);
     if (storedConversations.length > 0) {
       return storedConversations.map((conversation) => ({
@@ -181,7 +182,7 @@ export function ChatSidebar({ activeSection, mobileToggleOffset = 'default', onN
       title,
       isStored: false,
     }));
-  };
+  }, [userId]);
 
   useEffect(() => {
     const hydrateSidebarData = () => {
@@ -230,7 +231,7 @@ export function ChatSidebar({ activeSection, mobileToggleOffset = 'default', onN
       window.removeEventListener('storage', onStorage);
       window.removeEventListener(MANAS_LOCAL_DATA_UPDATED_EVENT, onLocalDataUpdated as EventListener);
     };
-  }, [conversationsStorageKey, fallbackName, profileStorageKey, recentChatsSeedKey, recentChatsStorageKey, userId]);
+  }, [buildChatHistoryItems, conversationsStorageKey, fallbackName, profileStorageKey, recentChatsSeedKey, recentChatsStorageKey, userId]);
 
   useEffect(() => {
     setOrigin(window.location.origin);
@@ -596,7 +597,7 @@ export function ChatSidebar({ activeSection, mobileToggleOffset = 'default', onN
               >
                 {profileAvatarUrl ? (
                   <span className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,rgba(34,211,238,0.72),rgba(59,130,246,0.56),rgba(34,211,238,0.32))] p-[1.5px] shadow-[0_0_0_1px_rgba(34,211,238,0.2),0_4px_14px_rgba(14,116,144,0.3)]">
-                    <img src={profileAvatarUrl} alt="Profile" className="h-full w-full rounded-full object-cover bg-[#0f141d]" />
+                    <Image src={profileAvatarUrl} alt="Profile" width={44} height={44} unoptimized className="h-full w-full rounded-full object-cover bg-[#0f141d]" />
                   </span>
                 ) : (
                   <span className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,rgba(34,211,238,0.72),rgba(59,130,246,0.56),rgba(34,211,238,0.32))] p-[1.5px] shadow-[0_0_0_1px_rgba(34,211,238,0.2),0_4px_14px_rgba(14,116,144,0.3)]">

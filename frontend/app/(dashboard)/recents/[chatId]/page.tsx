@@ -1115,9 +1115,12 @@ export default function ChatConversationPage() {
                     {attachments.map((attachment) => (
                       <div key={attachment.id} className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1">
                         {attachment.previewUrl ? (
-                          <img
+                          <Image
                             src={attachment.previewUrl}
                             alt={attachment.name}
+                            width={32}
+                            height={32}
+                            unoptimized
                             className="h-8 w-8 rounded-md object-cover"
                           />
                         ) : (

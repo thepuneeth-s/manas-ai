@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Mail, Phone, UserRound } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -99,7 +100,7 @@ export default function ProfilePage() {
               <span aria-hidden="true" className="pointer-events-none absolute inset-[3px] rounded-full bg-[#0f1622]" />
 
               {profile.avatarUrl ? (
-                <img src={profile.avatarUrl} alt="Profile avatar" className="relative z-10 h-16 w-16 rounded-full object-cover" />
+                <Image src={profile.avatarUrl} alt="Profile avatar" width={64} height={64} unoptimized className="relative z-10 h-16 w-16 rounded-full object-cover" />
               ) : (
                 <div className="relative z-10 inline-flex h-16 w-16 items-center justify-center rounded-full bg-white/85 text-2xl font-semibold text-black/80">{initials}</div>
               )}

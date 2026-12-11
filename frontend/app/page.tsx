@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   ArrowRight,
   BrainCircuit,
@@ -304,8 +305,10 @@ export default function HomePage() {
                 <div className={`absolute inset-1 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.44),rgba(14,165,233,0.26),rgba(6,182,212,0.1),transparent_68%)] blur-[18px] rounded-[1.8rem] mix-blend-screen transition-all duration-500 ${phase < 4 ? 'opacity-95 group-hover/intro-logo:opacity-100 group-hover/intro-logo:scale-110' : 'opacity-0 group-hover/intro-logo:opacity-95 group-hover/intro-logo:scale-105'}`} />
                 <div className="pointer-events-none absolute -inset-3 rounded-[2.4rem] bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.34),rgba(14,165,233,0.24),rgba(6,182,212,0.2),rgba(12,74,110,0.16),transparent_74%)] opacity-0 blur-[26px] transition-all duration-300 group-hover/intro-logo:opacity-100 group-hover/intro-logo:scale-105" />
                 
-                <img 
+                <Image
                   src="/brand/manas-ai-logo.png" 
+                  width={128}
+                  height={128}
                   alt="Manas AI Logo" 
                   className={`relative z-10 object-cover transition-all [transition-duration:1.4s] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${
                     phase < 4 
@@ -416,8 +419,10 @@ export default function HomePage() {
                 <div className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.36),rgba(14,116,144,0.24),rgba(6,182,212,0.2),rgba(12,74,110,0.16),transparent_74%)] opacity-0 blur-[26px] transition-all duration-500 group-hover/ring-center:opacity-100 group-hover/ring-center:scale-105" />
                 <div className="pointer-events-none absolute -inset-3 rounded-full bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.28),rgba(6,182,212,0.2),transparent_68%)] opacity-0 blur-[14px] transition-all duration-500 group-hover/ring-center:opacity-100" />
                 <div className="relative flex h-44 w-44 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-white/[0.12] bg-[#060607] shadow-[0_0_45px_rgba(34,211,238,0.16)] transition-all duration-500 group-hover/ring-center:scale-105 group-hover/ring-center:border-sky-300/45 group-hover/ring-center:shadow-[0_0_22px_rgba(56,189,248,0.45),0_0_34px_rgba(14,116,144,0.28),0_0_26px_rgba(6,182,212,0.22),0_0_16px_rgba(12,74,110,0.16)] sm:h-52 sm:w-52">
-                  <img 
+                  <Image
                     src="/brand/manas-ai-logo.png" 
+                    fill
+                    sizes="(max-width: 640px) 176px, 208px"
                     alt="Manas AI" 
                     className="h-full w-full object-cover scale-[1.07]" 
                   />

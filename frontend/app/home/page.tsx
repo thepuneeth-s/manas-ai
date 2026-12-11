@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { type ChangeEvent, useEffect, useRef, useState } from 'react';
+import { type ChangeEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { useUserStore } from '@/store/userStore';
 import MobiusLoop from '@/components/animations/MobiusLoop';
@@ -490,7 +490,7 @@ export default function HomeScreen() {
     });
   };
 
-  const buildAttachmentContext = (items: ComposerAttachment[]) => {
+  const buildAttachmentContext = useCallback((items: ComposerAttachment[]) => {
     if (!items.length) {
       return '';
     }
@@ -530,9 +530,9 @@ export default function HomeScreen() {
     }
 
     return blocks.join('\n\n');
-  };
+  }, []);
 
-  const buildComposerRequestMessage = (message: string) => {
+  const buildComposerRequestMessage = useCallback((message: string) => {
     const instructions: string[] = [];
     const styleInstruction = STYLE_INSTRUCTIONS[responseStyle];
     if (styleInstruction) {
@@ -565,7 +565,7 @@ export default function HomeScreen() {
       attachmentContext ? `\n${attachmentContext}` : '',
       `\nUser message:\n${message}`,
     ].filter(Boolean).join('\n');
-  };
+  }, [attachments, buildAttachmentContext, responseFeature, responseStyle, selectedProject, webSearchEnabled]);
 
 
   const persistConversationSnapshot = (
@@ -1076,6 +1076,12 @@ export default function HomeScreen() {
     }
   };
 
+  const sendPromptRef = useRef(sendPrompt);
+
+  useEffect(() => {
+    sendPromptRef.current = sendPrompt;
+  });
+
   const handleRetryForAssistant = async (assistantIndex: number) => {
     if (isSending) {
       return;
@@ -1133,7 +1139,7 @@ export default function HomeScreen() {
           }
 
           setPromptDraft('');
-          const didSend = await sendPrompt(text, {
+          const didSend = await sendPromptRef.current(text, {
             appendUserMessage: true,
             speakReply: true,
             autoListenAfterSpeak: true,
@@ -1152,7 +1158,7 @@ export default function HomeScreen() {
     }, 350);
 
     return () => window.clearTimeout(timeoutId);
-  }, [isListening, isSending, isSpeaking, isVoiceMode, sendPrompt, startListening, supportsRecognition]);
+  }, [buildComposerRequestMessage, isListening, isSending, isSpeaking, isVoiceMode, startListening, supportsRecognition]);
 
   useEffect(() => {
     const shouldAutoScroll = shouldSnapToBottomRef.current || isNearBottom || isSending;
@@ -1337,7 +1343,7 @@ export default function HomeScreen() {
         }
 
         setPromptDraft('');
-        const didSend = await sendPrompt(action.text, {
+        const didSend = await sendPromptRef.current(action.text, {
           appendUserMessage: true,
           speakReply: true,
           autoListenAfterSpeak: true,
@@ -1357,7 +1363,7 @@ export default function HomeScreen() {
     isSending,
     isSpeaking,
     isVoiceMode,
-    sendPrompt,
+    buildComposerRequestMessage,
     startListening,
     supportsRecognition,
   ]);
@@ -1872,9 +1878,12 @@ export default function HomeScreen() {
                       {attachments.map((attachment) => (
                         <div key={attachment.id} className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1">
                           {attachment.previewUrl ? (
-                            <img
+                            <Image
                               src={attachment.previewUrl}
                               alt={attachment.name}
+                              width={32}
+                              height={32}
+                              unoptimized
                               className="h-8 w-8 rounded-md object-cover"
                             />
                           ) : (
