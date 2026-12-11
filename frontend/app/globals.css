@@ -1,0 +1,229 @@
+@import url("https://fonts.googleapis.com/css2?family=Sirin+Stencil&display=swap");
+
+.sirin-stencil-regular {
+  font-family: "Sirin Stencil", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 226 38% 6%;
+  --foreground: 210 40% 98%;
+  --muted: 220 20% 16%;
+  --muted-foreground: 215 20% 68%;
+  --card: 224 25% 11%;
+  --card-foreground: 210 40% 98%;
+  --border: 217 20% 20%;
+  --primary: 193 94% 58%;
+  --primary-foreground: 222 47% 7%;
+}
+
+.light {
+  --background: 212 100% 98%;
+  --foreground: 222 35% 12%;
+  --muted: 210 45% 95%;
+  --muted-foreground: 215 18% 42%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 35% 12%;
+  --border: 214 28% 85%;
+  --primary: 199 89% 48%;
+  --primary-foreground: 0 0% 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: hsl(var(--background));
+}
+
+html.dark {
+  background:
+    radial-gradient(circle at top, rgba(45, 212, 191, 0.14), transparent 30%),
+    radial-gradient(circle at right, rgba(56, 189, 248, 0.16), transparent 25%),
+    hsl(var(--background));
+}
+
+html.light {
+  background:
+    radial-gradient(circle at top, rgba(125, 211, 252, 0.2), transparent 30%),
+    radial-gradient(circle at right, rgba(14, 165, 233, 0.16), transparent 24%),
+    hsl(var(--background));
+}
+
+body {
+  min-height: 100vh;
+  background: transparent;
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  transition: color 320ms ease, background-color 320ms ease;
+}
+
+.font-response {
+  font-family: var(--font-response), 'Iowan Old Style', 'Times New Roman', serif;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+::selection {
+  background: rgba(45, 212, 191, 0.25);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-rise {
+  animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.animate-rise-delayed {
+  animation: rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: 120ms;
+}
+
+@keyframes look-around {
+  0%,
+  16.6%,
+  100% {
+    transform: translateX(-1.5px) translateY(0);
+  }
+  25%,
+  41.6% {
+    transform: translateX(1.5px) translateY(0);
+  }
+  50%,
+  66.6% {
+    transform: translateX(0) translateY(-1.5px);
+  }
+  75%,
+  91.6% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+.incognito-btn:hover .incognito-eyes {
+  animation: look-around 2.4s ease-in-out infinite;
+}
+
+.incognito-btn:active .incognito-eyes {
+  animation: none;
+}
+
+@keyframes voice-wave {
+  0%,
+  100% {
+    transform: scaleY(0.7);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.35);
+    opacity: 1;
+  }
+}
+
+@keyframes voice-wave-listening {
+  0%,
+  100% {
+    transform: scaleY(0.6);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scaleY(1.25);
+    opacity: 0.95;
+  }
+}
+
+@keyframes voice-wave-speaking {
+  0%,
+  100% {
+    transform: scaleY(0.75);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.6);
+    opacity: 1;
+  }
+}
+
+.voice-btn .voice-eq-bar {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: transform 180ms ease;
+}
+
+.voice-btn .voice-eq-bar-0 {
+  --wave-delay: 0ms;
+}
+
+.voice-btn .voice-eq-bar-1 {
+  --wave-delay: 90ms;
+}
+
+.voice-btn .voice-eq-bar-2 {
+  --wave-delay: 180ms;
+}
+
+.voice-btn .voice-eq-bar-3 {
+  --wave-delay: 270ms;
+}
+
+.voice-btn .voice-eq-bar-4 {
+  --wave-delay: 360ms;
+}
+
+.voice-btn .voice-eq-bar-5 {
+  --wave-delay: 450ms;
+}
+
+.voice-btn:hover .voice-eq-bar,
+.voice-btn:focus-visible .voice-eq-bar {
+  animation: voice-wave 900ms ease-in-out infinite;
+  animation-delay: var(--wave-delay, 0ms);
+}
+
+.voice-btn.is-voice-active .voice-eq-bar {
+  animation: voice-wave-listening 780ms ease-in-out infinite;
+  animation-delay: var(--wave-delay, 0ms);
+}
+
+.voice-btn.is-voice-listening .voice-eq-bar {
+  animation-name: voice-wave-listening;
+  animation-duration: 620ms;
+}
+
+.voice-btn.is-voice-speaking .voice-eq-bar {
+  animation-name: voice-wave-speaking;
+  animation-duration: 1100ms;
+  opacity: 0.95;
+}
+
+.voice-btn:active .voice-eq-bar {
+  animation-duration: 650ms;
+}
+
+html.theme-animate body,
+html.theme-animate header,
+html.theme-animate main,
+html.theme-animate nav,
+html.theme-animate section,
+html.theme-animate article,
+html.theme-animate aside,
+html.theme-animate div,
+html.theme-animate a,
+html.theme-animate button,
+html.theme-animate span,
+html.theme-animate svg {
+  transition: background-color 320ms ease, border-color 320ms ease, color 320ms ease, box-shadow 320ms ease;
+}

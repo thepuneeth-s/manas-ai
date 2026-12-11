@@ -1,0 +1,467 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Fraunces:ital,wght@0,500;1,300&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  .root{font-family:'DM Sans',sans-serif;padding:1.5rem 0;color:var(--color-text-primary)}
+  .tabs{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+  .tab{padding:7px 16px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);transition:all .18s}
+  .tab.active{background:#1a1a2e;color:#fff;border-color:#1a1a2e}
+  .email-frame{border-radius:16px;overflow:hidden;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);display:none}
+  .email-frame.visible{display:block}
+
+  .em-header{padding:18px 28px;display:flex;align-items:center;gap:12px;border-bottom:0.5px solid var(--color-border-tertiary)}
+  .em-logo{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;flex-shrink:0}
+  .em-logo-name{font-size:14px;font-weight:500}
+  .em-logo-label{font-size:12px;color:var(--color-text-secondary)}
+  .em-timestamp{margin-left:auto;font-size:12px;color:var(--color-text-tertiary)}
+
+  .em-hero{padding:28px 28px 22px}
+  .em-category-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  .em-headline{font-family:'Fraunces',serif;font-size:26px;font-weight:300;line-height:1.25;margin-bottom:6px}
+  .em-subline{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+  .em-stats-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .em-stat{background:var(--color-background-secondary);border-radius:10px;padding:10px 14px;text-align:center;flex:1;min-width:70px}
+  .em-stat-val{font-size:18px;font-weight:500}
+  .em-stat-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+
+  .em-section{padding:20px 28px;border-top:0.5px solid var(--color-border-tertiary)}
+  .em-section-title{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+  .em-user-msg{background:var(--color-background-secondary);border-radius:12px;padding:12px 16px;font-size:13px;line-height:1.6;border-left:3px solid transparent}
+
+  /* AI Content block */
+  .ai-intro{background:var(--color-background-secondary);border-radius:14px;padding:16px 18px;margin-bottom:14px;border:0.5px solid var(--color-border-tertiary)}
+  .ai-intro-tag{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+  .ai-intro-text{font-size:13px;line-height:1.7;color:var(--color-text-primary)}
+
+  /* Place cards */
+  .em-place-row{display:flex;flex-direction:column;gap:10px}
+  .em-place{border-radius:12px;border:0.5px solid var(--color-border-tertiary);overflow:hidden;background:var(--color-background-primary)}
+  .em-place-inner{display:flex;gap:0;align-items:stretch}
+  .em-place-icon{width:56px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+  .em-place-body{padding:12px 14px 12px 4px;flex:1}
+  .em-place-name{font-size:13px;font-weight:500;margin-bottom:3px}
+  .em-place-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+  .em-place-tags{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+  .em-tag{font-size:10px;padding:2px 8px;border-radius:999px;background:var(--color-background-secondary);color:var(--color-text-secondary);font-weight:500}
+
+  /* Food cards */
+  .em-food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .em-food-card{border-radius:12px;padding:14px 14px 12px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+  .em-food-emoji{font-size:24px;margin-bottom:8px}
+  .em-food-name{font-size:13px;font-weight:500;margin-bottom:3px}
+  .em-food-note{font-size:11px;color:var(--color-text-secondary);line-height:1.4}
+
+  /* Hotel cards */
+  .em-hotel-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:480px){.em-hotel-row{grid-template-columns:1fr}}
+  .em-hotel{border-radius:12px;padding:14px 16px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+  .em-hotel-badge{display:inline-block;font-size:10px;font-weight:600;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+  .em-hotel-name{font-size:13px;font-weight:500;margin-bottom:3px}
+  .em-hotel-meta{font-size:11px;color:var(--color-text-secondary);line-height:1.5}
+  .em-hotel-price{font-size:13px;font-weight:500;margin-top:8px}
+
+  /* Steps */
+  .em-steps{display:flex;flex-direction:column;gap:10px}
+  .em-step{display:flex;gap:12px;align-items:flex-start}
+  .em-step-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;color:#fff}
+  .em-step-text{font-size:13px;line-height:1.5;padding-top:4px}
+  .em-step-label{font-size:10px;font-weight:600;letter-spacing:.05em;color:var(--color-text-secondary);margin-bottom:2px;text-transform:uppercase}
+
+  /* Transport */
+  .em-transport-row{display:flex;gap:10px;flex-wrap:wrap}
+  .em-transport{border-radius:12px;padding:12px 16px;border:0.5px solid var(--color-border-tertiary);flex:1;min-width:140px;background:var(--color-background-primary)}
+  .em-transport-icon{font-size:20px;margin-bottom:6px}
+  .em-transport-mode{font-size:13px;font-weight:500;margin-bottom:2px}
+  .em-transport-detail{font-size:11px;color:var(--color-text-secondary);line-height:1.4}
+
+  .em-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .em-chip{padding:7px 14px;border-radius:999px;font-size:12px;font-weight:500;border:0.5px solid var(--color-border-secondary);color:var(--color-text-primary);background:var(--color-background-primary)}
+
+  .em-cta{padding:18px 28px;background:var(--color-background-secondary);display:flex;flex-wrap:wrap;gap:8px}
+  .em-cta-btn{padding:8px 16px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary)}
+  .em-cta-btn.primary{color:#fff;border-color:transparent}
+  .em-footer{padding:14px 28px;border-top:0.5px solid var(--color-border-tertiary);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .em-footer-brand{font-size:12px;font-weight:500;color:var(--color-text-secondary)}
+  .em-footer-meta{font-size:11px;color:var(--color-text-tertiary)}
+
+  /* Two col */
+  .em-two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:480px){.em-two-col{grid-template-columns:1fr}}
+  .em-mini-card{background:var(--color-background-secondary);border-radius:12px;padding:14px 16px}
+  .em-mini-card-title{font-size:13px;font-weight:500;margin-bottom:8px}
+  .em-mini-item{font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px}
+
+  /* HEALTH specifics */
+  .h-metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin-bottom:14px}
+  .h-metric{border-radius:12px;padding:14px;text-align:center;border:0.5px solid var(--color-border-tertiary)}
+  .h-metric-val{font-size:20px;font-weight:500}
+  .h-metric-change{font-size:11px;margin-top:2px}
+  .h-metric-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+  .h-tip-row{display:flex;flex-direction:column;gap:8px}
+  .h-tip{border-radius:12px;padding:12px 16px;border:0.5px solid var(--color-border-tertiary);display:flex;gap:12px;align-items:flex-start}
+  .h-tip-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+  .h-tip-title{font-size:13px;font-weight:500;margin-bottom:2px}
+  .h-tip-text{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+
+  /* EDU specifics */
+  .e-topic-row{display:flex;flex-direction:column;gap:8px}
+  .e-topic{border-radius:12px;padding:12px 16px;border:0.5px solid var(--color-border-tertiary);display:flex;gap:12px;align-items:center}
+  .e-topic-icon{font-size:18px;flex-shrink:0}
+  .e-topic-name{font-size:13px;font-weight:500;margin-bottom:2px}
+  .e-topic-sub{font-size:11px;color:var(--color-text-secondary)}
+  .e-bar-bg{height:6px;border-radius:3px;background:var(--color-background-secondary);margin-top:6px;overflow:hidden}
+  .e-bar-fill{height:6px;border-radius:3px}
+  .e-schedule{display:flex;flex-direction:column;gap:6px}
+  .e-slot{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--color-background-secondary)}
+  .e-slot-time{font-size:11px;font-weight:600;color:var(--color-text-secondary);min-width:48px}
+  .e-slot-text{font-size:12px;color:var(--color-text-primary)}
+
+  /* Color themes */
+  .t-accent{background:#0f6e56}
+  .t-pill{background:#e1f5ee;color:#0f6e56}
+  .t-step{background:#1d9e75}
+  .t-border{border-left-color:#1d9e75}
+  .t-cta{background:#0f6e56}
+  .t-badge{background:#e1f5ee;color:#0f6e56}
+  .t-bar{background:#1d9e75}
+
+  .h-accent{background:#185fa5}
+  .h-pill{background:#e6f1fb;color:#185fa5}
+  .h-step{background:#378add}
+  .h-border{border-left-color:#378add}
+  .h-cta{background:#185fa5}
+  .h-badge{background:#e6f1fb;color:#185fa5}
+  .h-bar{background:#378add}
+
+  .e-accent{background:#533ab7}
+  .e-pill{background:#eeedfe;color:#533ab7}
+  .e-step{background:#7f77dd}
+  .e-border{border-left-color:#7f77dd}
+  .e-cta{background:#3c3489}
+  .e-badge{background:#eeedfe;color:#533ab7}
+  .e-bar{background:#7f77dd}
+</style>
+
+<div class="root">
+  <h2 class="sr-only">Manas AI enhanced email templates with AI-generated content for travel, health, and education</h2>
+  <div class="tabs">
+    <div class="tab active" onclick="show('travel',this)">✈️ Travel</div>
+    <div class="tab" onclick="show('health',this)">🩺 Health</div>
+    <div class="tab" onclick="show('education',this)">📚 Education</div>
+  </div>
+
+  <!-- ======== TRAVEL ======== -->
+  <div id="travel" class="email-frame visible">
+    <div class="em-header">
+      <div class="em-logo t-accent">M</div>
+      <div><div class="em-logo-name">Manas AI</div><div class="em-logo-label">Personalized Guidance · Travel</div></div>
+      <div class="em-timestamp">Today, 2:10 PM</div>
+    </div>
+
+    <div class="em-hero">
+      <div class="em-category-pill t-pill">✈️ Travel Plan</div>
+      <div class="em-headline">Your Kerala solo trip,<br>ready for tomorrow.</div>
+      <div class="em-subline">Based on your 3 conversations — departure at 9:00 AM, solo journey, hotels + transport + food included.</div>
+      <div class="em-stats-row">
+        <div class="em-stat"><div class="em-stat-val">3</div><div class="em-stat-lbl">Conversations</div></div>
+        <div class="em-stat"><div class="em-stat-val">6</div><div class="em-stat-lbl">Reminders</div></div>
+        <div class="em-stat"><div class="em-stat-val">9:00</div><div class="em-stat-lbl">Departure</div></div>
+        <div class="em-stat"><div class="em-stat-val">Kerala</div><div class="em-stat-lbl">Destination</div></div>
+      </div>
+    </div>
+
+    <div class="em-section">
+      <div class="em-section-title">📩 Your message</div>
+      <div class="em-user-msg t-border">"ok plan for trip solo journey to Kerala tomorrow 9 oclock and include hotels places transport and food"</div>
+    </div>
+
+    <div class="em-section">
+      <div class="em-section-title">🤖 AI travel briefing</div>
+      <div class="ai-intro">
+        <div class="ai-intro-tag">✦ Generated for you</div>
+        <div class="ai-intro-text">Kerala in late April is warm and pre-monsoon, so expect lush greenery with some afternoon showers after 4 PM 🌦️. As a solo traveler, Kochi is your safest entry point — well-connected, walkable, and full of character. From there, Alleppey for backwaters and Munnar for hills make a perfect 3-day loop. Budget roughly ₹2,500–₹3,500/day covering stay, food, and local transport comfortably.</div>
+      </div>
+    </div>
+
+    <div class="em-section">
+      <div class="em-section-title">📍 Top places to visit</div>
+      <div class="em-place-row">
+        <div class="em-place">
+          <div class="em-place-inner">
+            <div class="em-place-icon">🏰</div>
+            <div class="em-place-body">
+              <div class="em-place-name">Fort Kochi & Chinese Fishing Nets</div>
+              <div class="em-place-desc">Colonial-era streets, vibrant cafes, and iconic cantilevered nets at sunset. Best explored on foot or by rented cycle. Go early morning or by 5 PM for golden light.</div>
+              <div class="em-place-tags"><span class="em-tag">🕐 2–3 hrs</span><span class="em-tag">🚶 Walkable</span><span class="em-tag">📸 Scenic</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="em-place">
+          <div class="em-place-inner">
+            <div class="em-place-icon">🚤</div>
+            <div class="em-place-body">
+              <div class="em-place-name">Alleppey Backwaters</div>
+              <div class="em-place-desc">A solo houseboat or shared shikara ride through Kerala's iconic canal network. Book a shikara (₹600–900/hr) instead of a full houseboat to keep it budget-friendly.</div>
+              <div class="em-place-tags"><span class="em-tag">🕐 Half day</span><span class="em-tag">💰 ₹600+</span><span class="em-tag">🌿 Serene</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="em-place">
+          <div class="em-place-inner">
+            <div class="em-place-icon">🌿</div>
+            <div class="em-place-body">
+              <div class="em-place-name">Munnar Tea Estates</div>
+              <div class="em-place-desc">Rolling hills blanketed in tea gardens at 1,600m altitude. Much cooler than the coast — carry a light jacket. Visit Eravikulam National Park for the nilgiri tahr.</div>
+              <div class="em-place-tags"><span class="em-tag">🕐 Full day</span><span class="em-tag">🌡️ Cool</span><span class="em-tag">🏕️ Nature</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="em-section">
+      <div class="em-section-title">🍽️ Must-try food</div>
+      <div class="em-food-grid">
+        <div class="em-food-card">
+          <div class="em-food-emoji">🥥</div>
+          <div class="em-food-name">Kerala Sadya</div>
+          <div class="em-food-note">Full vegetarian feast on a banana leaf. Best on weekends at local restaurants. ~₹150</div>
+        </div>
+        <div class="em-food-card">
+          <div class="em-food-emoji">🐟</div>
+          <div class="em-food-name">Karimeen Fry</div>
+          <div class="em-food-note">Pearl spot fish, spiced and pan-fried — a backwater delicacy. Try near Alleppey ghats.</div>
+        </div>
+        <div class="em-food-card">
+          <div class="em-food-emoji">🥞</div>
+          <div class="em-food-name">Appam & Stew</div>
+          <div class="em-food-note">Lacy rice hoppers with coconut milk vegetable stew. Perfect breakfast option. ~₹80</div>
+        </div>
+        <div class="em-food-card">
+          <div class="em-food-emoji">☕</div>
+          <div class="em-food-name">Kattan Chai</div>
+          <div class="em-food-note">Strong black tea from Munnar estates — best enjoyed at a roadside tea stall with views.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="em-section">
+      <div class="em-section-title">🏨 Hotel picks</div>
+      <div class="em-hotel-row">
+        <div class="em-hotel">
+          <div class="em-hotel-badge t-badge">⭐ Top Pick</div>
+          <div class="em-hotel-name">Zostel Kochi</div>
+          <div class="em-hotel-meta">📍 Fort Kochi · Social hostel, great for solo travelers. Dorm beds available, common kitchen, rooftop lounge.</div>
+          <div class="em-hotel-price">₹599–₹999 / night</div>
+        </div>
+        <div class="em-hotel">
+          <div class="em-hotel-badge t-badge">🏡 Cozy</div>
+          <div class="em-hotel-name">Gokulam Park Alleppey</div>
+          <div class="em-hotel-meta">📍 Alleppey · Backwater-facing rooms, free breakfast, AC. Good cancellation policy.</div>
+          <div class="em-hotel-price">₹1,800–₹2,400 / night</div>
+        </div>
+        <div class="em-hotel">
+          <div class="em-hotel-badge t-badge">🌿 Scenic</div>
+          <div class="em-hotel-name">Munnar Tea County</div>
+          <div class="em-hotel-meta">📍 Munnar · Tea estate views, quiet location, warm blankets provided. Book in advance.</div>
+          <div class="em-hotel-price">₹2,200–₹3,000 / night</div>
+        </div>
+        <div class="em-hotel">
+          <div class="em-hotel-badge t-badge">💰 Budget</div>
+          <div class="em-hotel-name">OYO Townhouse Kochi</div>
+          <div class="em-hotel-meta">📍 Ernakulam · Clean, city-center, flexible check-in. Good backup option if others are full.</div>
+          <div class="em-hotel-price">₹799–₹1,200 / night</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="em-section">
+      <div class="em-section-title">🚌 Getting around</div>
+      <div class="em-transport-row">
+        <div class="em-transport"><div class="em-transport-icon">✈️</div><div class="em-transport-mode">Cochin Airport</div><div class="em-transport-detail">Fly or take overnight train from Bangalore. Airport metro to city in 30 min.</div></div>
+        <div class="em-transport"><div class="em-transport-icon">⛴️</div><div class="em-transport-mode">Ferry (Kochi)</div><div class="em-transport-detail">Water ferries connect Fort Kochi ↔ Ernakulam. Cheapest & most scenic. ₹5–₹10</div></div>
+        <div class="em-transport"><div class="em-transport-icon">🛺</div><div class="em-transport-mode">Auto Rickshaw</div><div class="em-transport-detail">Best for short hops in town. Use meters or agree on price upfront. ~₹50–₹150</div></div>
+        <div class="em-transport"><div class="em-transport-icon">🚌</div><div class="em-transport-mode">KSRTC Bus</div><div class="em-transport-detail">Kochi → Alleppey (1.5 hrs, ₹80) · Alleppey → Munnar (4 hrs, ₹180). Very reliable.</div></div>
+      </div>
+    </div>
+
+    <div class="em-section">
+      <div class="em-section-title">⚡ Action plan — start now</div>
+      <div class="em-steps">
+        <div class="em-step"><div class="em-step-num t-step">1</div><div class="em-step-text"><div class="em-step-label">Departure</div>Confirm your 9:00 AM departure — keep tickets, ID, and payment ready the night before.</div></div>
+        <div class="em-step"><div class="em-step-num t-step">2</div><div class="em-step-text"><div class="em-step-label">Stay</div>Book Zostel Kochi for night 1 and shortlist Gokulam Park as your backup for Alleppey.</div></div>
+        <div class="em-step"><div class="em-step-num t-step">3</div><div class="em-step-text"><div class="em-step-label">Day one route</div>Fort Kochi walk → Chinese Fishing Nets sunset → Appam dinner at a local spot near Mattancherry.</div></div>
+      </div>
+    </div>
+
+    <div class="em-section">
+      <div class="em-section-title">🔗 Quick resources</div>
+      <div class="em-chips">
+        <span class="em-chip">📍 Top Places Map</span>
+        <span class="em-chip">🏨 Hotels & Stays</span>
+        <span class="em-chip">🎬 Solo Itinerary Video</span>
+        <span class="em-chip">🍛 Local Food Guide</span>
+        <span class="em-chip">🚌 Transport Tips</span>
+        <span class="em-chip">🌐 Kerala Tourism Official</span>
+      </div>
+    </div>
+
+    <div class="em-cta">
+      <button class="em-cta-btn primary t-cta">💬 Resume Chat ↗</button>
+      <button class="em-cta-btn">🔔 Open Reminders</button>
+      <button class="em-cta-btn">📅 Open Calendar</button>
+    </div>
+    <div class="em-footer">
+      <div class="em-footer-brand">Manas AI · Memory-first copilot</div>
+      <div class="em-footer-meta">Conversations: 3 · Reminders: 6 · Asia/Kolkata</div>
+    </div>
+  </div>
+
+  <!-- ======== HEALTH ======== -->
+  <div id="health" class="email-frame">
+    <div class="em-header">
+      <div class="em-logo h-accent">M</div>
+      <div><div class="em-logo-name">Manas AI</div><div class="em-logo-label">Personalized Guidance · Health</div></div>
+      <div class="em-timestamp">Today, 9:45 AM</div>
+    </div>
+    <div class="em-hero">
+      <div class="em-category-pill h-pill">🩺 Health Guidance</div>
+      <div class="em-headline">Your weekly wellness<br>check-in summary.</div>
+      <div class="em-subline">Based on 5 conversations about sleep, hydration goals, and your morning routine tracker.</div>
+      <div class="em-stats-row">
+        <div class="em-stat"><div class="em-stat-val">5</div><div class="em-stat-lbl">Conversations</div></div>
+        <div class="em-stat"><div class="em-stat-val">4</div><div class="em-stat-lbl">Reminders</div></div>
+        <div class="em-stat"><div class="em-stat-val">6.2h</div><div class="em-stat-lbl">Avg Sleep</div></div>
+        <div class="em-stat"><div class="em-stat-val">Week 3</div><div class="em-stat-lbl">Reset Goal</div></div>
+      </div>
+    </div>
+    <div class="em-section">
+      <div class="em-section-title">📩 Your message</div>
+      <div class="em-user-msg h-border">"I've been sleeping late and skipping water. Can you help me reset my routine for this week and remind me daily?"</div>
+    </div>
+    <div class="em-section">
+      <div class="em-section-title">🤖 AI wellness briefing</div>
+      <div class="ai-intro">
+        <div class="ai-intro-tag">✦ Generated for you</div>
+        <div class="ai-intro-text">You've been averaging 6.2 hours of sleep this week 😴 — that's about 1.8 hours below the 8-hour target your body needs for full cognitive function. The good news? Sleeping and waking at consistent times, even on weekends, can reset your circadian rhythm in just 3–4 days 🌙. Pair that with a simple hydration habit — 2 glasses of water right after waking — and you'll notice energy levels improve significantly by day 4.</div>
+      </div>
+    </div>
+    <div class="em-section">
+      <div class="em-section-title">📊 This week's metrics</div>
+      <div class="h-metric-row">
+        <div class="h-metric"><div class="h-metric-val">6.2h</div><div class="h-metric-change" style="color:#e24b4a">↓ 1.8h below goal</div><div class="h-metric-lbl">Avg Sleep</div></div>
+        <div class="h-metric"><div class="h-metric-val">1.1L</div><div class="h-metric-change" style="color:#e24b4a">↓ 1.4L below target</div><div class="h-metric-lbl">Avg Hydration</div></div>
+        <div class="h-metric"><div class="h-metric-val">3/7</div><div class="h-metric-change" style="color:#ba7517">⚡ Partial</div><div class="h-metric-lbl">Routine Days</div></div>
+        <div class="h-metric"><div class="h-metric-val">10:30</div><div class="h-metric-change" style="color:#1d9e75">✓ Target set</div><div class="h-metric-lbl">Bedtime Goal</div></div>
+      </div>
+    </div>
+    <div class="em-section">
+      <div class="em-section-title">💡 AI health tips for you</div>
+      <div class="h-tip-row">
+        <div class="h-tip"><div class="h-tip-icon">🌅</div><div><div class="h-tip-title">Morning sunlight first, phone second</div><div class="h-tip-text">10 minutes of natural light within 30 minutes of waking suppresses melatonin and anchors your sleep-wake cycle. Even a short balcony stand works.</div></div></div>
+        <div class="h-tip"><div class="h-tip-icon">💧</div><div><div class="h-tip-title">Front-load your hydration</div><div class="h-tip-text">Drink 500ml water before your first coffee. It rehydrates cells after 7–8 hours of no intake and reduces that groggy feeling. Keep a bottle visible on your desk.</div></div></div>
+        <div class="h-tip"><div class="h-tip-icon">📵</div><div><div class="h-tip-title">Blue light cutoff at 9:30 PM</div><div class="h-tip-text">Screens suppress melatonin for up to 2 hours after use. Enable night mode now and set a phone-down reminder at 9:30 PM for smoother sleep onset by 10:30 PM.</div></div></div>
+      </div>
+    </div>
+    <div class="em-section">
+      <div class="em-section-title">⚡ Action plan — start now</div>
+      <div class="em-steps">
+        <div class="em-step"><div class="em-step-num h-step">1</div><div class="em-step-text"><div class="em-step-label">Sleep reset</div>Set a fixed 10:30 PM bedtime tonight — no screens 30 min before. Reminder queued for 10:00 PM 🔔</div></div>
+        <div class="em-step"><div class="em-step-num h-step">2</div><div class="em-step-text"><div class="em-step-label">Hydration</div>Start with 2 glasses of water right after waking up. Target 2.5 L through the day 💧</div></div>
+        <div class="em-step"><div class="em-step-num h-step">3</div><div class="em-step-text"><div class="em-step-label">Movement</div>10-min walk within 45 min of waking. Log how you feel after day 3 and report back 🚶</div></div>
+      </div>
+    </div>
+    <div class="em-cta">
+      <button class="em-cta-btn primary h-cta">💬 Resume Chat ↗</button>
+      <button class="em-cta-btn">🔔 Open Reminders</button>
+      <button class="em-cta-btn">📅 Open Calendar</button>
+    </div>
+    <div class="em-footer">
+      <div class="em-footer-brand">Manas AI · Memory-first copilot</div>
+      <div class="em-footer-meta">Conversations: 5 · Reminders: 4 · Asia/Kolkata</div>
+    </div>
+  </div>
+
+  <!-- ======== EDUCATION ======== -->
+  <div id="education" class="email-frame">
+    <div class="em-header">
+      <div class="em-logo e-accent">M</div>
+      <div><div class="em-logo-name">Manas AI</div><div class="em-logo-label">Personalized Guidance · Education</div></div>
+      <div class="em-timestamp">Today, 7:30 PM</div>
+    </div>
+    <div class="em-hero">
+      <div class="em-category-pill e-pill">📚 Study Plan</div>
+      <div class="em-headline">Your DBMS exam prep plan,<br>4 days to go.</div>
+      <div class="em-subline">Based on 7 conversations about normalization gaps, SQL joins, and your Friday exam.</div>
+      <div class="em-stats-row">
+        <div class="em-stat"><div class="em-stat-val">7</div><div class="em-stat-lbl">Conversations</div></div>
+        <div class="em-stat"><div class="em-stat-val">5</div><div class="em-stat-lbl">Reminders</div></div>
+        <div class="em-stat"><div class="em-stat-val">4 days</div><div class="em-stat-lbl">Until Exam</div></div>
+        <div class="em-stat"><div class="em-stat-val">DBMS</div><div class="em-stat-lbl">Subject</div></div>
+      </div>
+    </div>
+    <div class="em-section">
+      <div class="em-section-title">📩 Your message</div>
+      <div class="em-user-msg e-border">"I have DBMS exam this Friday and I'm weak in normalization and SQL joins. Make a 4-day plan and set reminders for study sessions."</div>
+    </div>
+    <div class="em-section">
+      <div class="em-section-title">🤖 AI study briefing</div>
+      <div class="ai-intro">
+        <div class="ai-intro-tag">✦ Generated for you</div>
+        <div class="ai-intro-text">Based on your chat history, you're comfortable with ER diagrams and basic SQL SELECT queries, but normalization and multi-table joins are your weak spots 🎯. The good news — these are pattern-heavy topics that respond really well to a focused 90-minute daily session over 3 days, with one full mock on day 4. The key is to practice decomposition with real examples (Boyce-Codd is the most common exam curveball) and to draw join diagrams by hand before writing queries 📝.</div>
+      </div>
+    </div>
+    <div class="em-section">
+      <div class="em-section-title">📊 Topic readiness</div>
+      <div class="e-topic-row">
+        <div class="e-topic"><div class="e-topic-icon">📐</div><div style="flex:1"><div class="e-topic-name">ER Diagrams & Relational Model</div><div class="e-topic-sub">Strong — just needs a quick revision pass</div><div class="e-bar-bg"><div class="e-bar-fill e-bar" style="width:82%"></div></div></div><div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-left:10px">82%</div></div>
+        <div class="e-topic"><div class="e-topic-icon">🔢</div><div style="flex:1"><div class="e-topic-name">Normalization (1NF → BCNF)</div><div class="e-topic-sub">Weak — focus area for Mon & Tue</div><div class="e-bar-bg"><div class="e-bar-fill e-bar" style="width:34%"></div></div></div><div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-left:10px">34%</div></div>
+        <div class="e-topic"><div class="e-topic-icon">🔗</div><div style="flex:1"><div class="e-topic-name">SQL Joins & Subqueries</div><div class="e-topic-sub">Moderate — needs 20+ practice queries</div><div class="e-bar-bg"><div class="e-bar-fill e-bar" style="width:52%"></div></div></div><div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-left:10px">52%</div></div>
+        <div class="e-topic"><div class="e-topic-icon">📦</div><div style="flex:1"><div class="e-topic-name">Transactions & Concurrency</div><div class="e-topic-sub">Moderate — revise ACID + 2PL locking</div><div class="e-bar-bg"><div class="e-bar-fill e-bar" style="width:60%"></div></div></div><div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-left:10px">60%</div></div>
+      </div>
+    </div>
+    <div class="em-section">
+      <div class="em-section-title">📅 4-day study schedule</div>
+      <div class="e-schedule">
+        <div class="e-slot"><div class="e-slot-time">Mon</div><div class="e-slot-text">🔢 1NF → 2NF → 3NF → BCNF — decomposition with 5 real examples. 90 min, 6–7:30 PM</div></div>
+        <div class="e-slot"><div class="e-slot-time">Tue</div><div class="e-slot-text">🔗 SQL Joins — INNER, LEFT, RIGHT, FULL OUTER, SELF, CROSS. Write 20 queries by hand. 6–8 PM</div></div>
+        <div class="e-slot"><div class="e-slot-time">Wed</div><div class="e-slot-text">📦 Transactions + Indexing + Query optimization. Revision of all weak topics. 6–7:30 PM</div></div>
+        <div class="e-slot"><div class="e-slot-time">Thu</div><div class="e-slot-text">📝 Full mock paper under timed conditions. Review every wrong answer before 8 PM. Rest after.</div></div>
+      </div>
+    </div>
+    <div class="em-section">
+      <div class="em-section-title">💡 AI study tips for DBMS</div>
+      <div class="h-tip-row">
+        <div class="h-tip"><div class="h-tip-icon">✏️</div><div><div class="h-tip-title">Draw before you write</div><div class="h-tip-text">For every join query, sketch the two tables and shade the overlapping rows first. This cuts silly errors and makes SELF joins click much faster.</div></div></div>
+        <div class="h-tip"><div class="h-tip-icon">🎯</div><div><div class="h-tip-title">BCNF is the exam wildcard</div><div class="h-tip-text">Every DBMS exam has 1–2 tricky BCNF questions where 3NF holds but BCNF doesn't. Practice: "find all functional dependencies, check for superkeys, decompose losslessly."</div></div></div>
+      </div>
+    </div>
+    <div class="em-section">
+      <div class="em-section-title">🔗 Quick resources</div>
+      <div class="em-chips">
+        <span class="em-chip">📄 Normalization Cheat Sheet</span>
+        <span class="em-chip">🎬 SQL Joins Visual</span>
+        <span class="em-chip">📝 Practice Questions</span>
+        <span class="em-chip">📋 DBMS Formula Sheet</span>
+        <span class="em-chip">🎓 Gate Lectures</span>
+      </div>
+    </div>
+    <div class="em-cta">
+      <button class="em-cta-btn primary e-cta">💬 Resume Chat ↗</button>
+      <button class="em-cta-btn">🔔 Open Reminders</button>
+      <button class="em-cta-btn">📅 Open Calendar</button>
+    </div>
+    <div class="em-footer">
+      <div class="em-footer-brand">Manas AI · Memory-first copilot</div>
+      <div class="em-footer-meta">Conversations: 7 · Reminders: 5 · Asia/Kolkata</div>
+    </div>
+  </div>
+</div>
+<script>
+function show(id, tab) {
+  document.querySelectorAll('.email-frame').forEach(f => f.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  tab.classList.add('active');
+}
+</script>
