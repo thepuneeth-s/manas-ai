@@ -35,6 +35,13 @@ const jetBrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'Manas AI',
   description: 'Premium AI memory assistant scaffold for Manas AI.',
+  icons: {
+    icon: [
+      { url: '/brand/manas-ai-logo.png', type: 'image/png', sizes: '2000x2000' },
+    ],
+    shortcut: ['/brand/manas-ai-logo.png'],
+    apple: [{ url: '/brand/manas-ai-logo.png', sizes: '2000x2000', type: 'image/png' }],
+  },
 };
 
 export default function RootLayout({

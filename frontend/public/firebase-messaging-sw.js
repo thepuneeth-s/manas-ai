@@ -37,7 +37,7 @@ importScripts('https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging-com
     self.registration.showNotification(title, {
       body,
       icon: '/brand/manas-ai-logo.png',
-      badge: '/brand/manas-ai-logo2.png',
+      badge: '/brand/manas-ai-logo.png',
       data: { link },
     });
   });
