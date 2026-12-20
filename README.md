@@ -2,6 +2,10 @@
 
 A full-stack AI assistant with a Next.js frontend and FastAPI backend for chat, memory management, reminders, and analytics.
 
+## 🌐 Live Website
+
+[https://manas-ai-web.vercel.app/](https://manas-ai-web.vercel.app/)
+
 ## Built With
 
 [![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
@@ -134,6 +138,8 @@ npm run dev
 ```
 
 Frontend will be available at: `http://localhost:3010`
+
+For the deployed production website, visit [https://manas-ai-web.vercel.app/](https://manas-ai-web.vercel.app/).
 
 ### Option 3: Docker
 
