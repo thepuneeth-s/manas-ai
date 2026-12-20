@@ -109,7 +109,7 @@ function ProviderIcon({ provider, isDarkTheme, className = 'h-4 w-4' }: Provider
   }
 
   if (provider === 'manas-ai') {
-    const src = isDarkTheme ? '/brand/manas-ai-logo2.png' : '/brand/manas-ai-logo.png';
+    const src = '/brand/manas-ai-logo.png';
 
     return (
       <span className="relative inline-flex items-center justify-center" aria-hidden="true">

@@ -65,7 +65,7 @@ export function Navbar() {
           <span className="relative inline-flex items-center justify-center">
             <span className="pointer-events-none absolute -inset-1 rounded-lg bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.42),rgba(14,116,144,0.28),rgba(6,182,212,0.2),transparent_75%)] opacity-0 blur-md transition duration-300 group-hover/nav-logo:opacity-100" />
             <Image
-              src="/brand/manas-ai-logo2.png"
+              src="/brand/manas-ai-logo.png"
               alt="Manas AI"
               width={30}
               height={30}

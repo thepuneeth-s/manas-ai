@@ -435,7 +435,7 @@ export default function VistaDemoPage() {
 
       <footer className="relative z-10 border-t border-white/[0.08]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5 text-[10px] text-white/40 sm:px-8 lg:px-12">
-          <Link href="/" className="flex items-center gap-2 text-white/65"><Image src="/brand/manas-ai-logo2.png" alt="" width={22} height={22} className="h-5 w-5 object-contain" /> Manas AI</Link>
+          <Link href="/" className="flex items-center gap-2 text-white/65"><Image src="/brand/manas-ai-logo.png" alt="" width={22} height={22} className="h-5 w-5 object-contain" /> Manas AI</Link>
           <span>Product preview uses sample content. Live features depend on your account and configuration.</span>
           <Link href="/" className="transition hover:text-white/75">Back to home <ArrowRight className="ml-1 inline h-3 w-3 -rotate-45" /></Link>
         </div>
